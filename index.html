@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Vault — Interview Prep Notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Subjects navigation">
+      <div class="sidebar-header">
+        <button id="homeBtn" class="brand-btn" title="Back to Library">
+          <span class="brand-logo">📚</span>
+          <span class="brand-text">
+            <strong>Study Vault</strong>
+            <small>Personal PDF Library</small>
+          </span>
+        </button>
+        <button id="themeToggle" class="icon-btn" title="Toggle light/dark theme" aria-label="Toggle theme">
+          <span id="themeIcon">☀️</span>
+        </button>
+      </div>
+
+      <div class="sidebar-search">
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search subjects or topics… (/)"
+          autocomplete="off"
+          aria-label="Search subjects"
+        />
+      </div>
+
+      <div id="categoryFilters" class="category-pills" role="tablist" aria-label="Filter by category"></div>
+
+      <nav id="subjectList" class="subject-list" aria-label="Subjects"></nav>
+
+      <div class="sidebar-footer">
+        <div class="overall-progress">
+          <div class="overall-progress-label">
+            <span>Completed</span>
+            <span id="completedCountLabel">0 / 0</span>
+          </div>
+          <div class="progress-track">
+            <div id="overallProgressBar" class="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main area -->
+    <main class="main-area">
+      <!-- Top Mobile / Reader Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menuToggle" class="icon-btn menu-btn" aria-label="Toggle subjects sidebar" title="Toggle sidebar">
+            ☰
+          </button>
+          <button id="backToLibraryBtn" class="btn btn-ghost hidden" title="Library Home">
+            ← Library
+          </button>
+          <div id="activeDocInfo" class="active-doc-info hidden">
+            <span id="activeDocIcon" class="doc-badge"></span>
+            <div class="doc-meta">
+              <h1 id="activeDocTitle"></h1>
+              <span id="activeDocSubtitle"></span>
+            </div>
+          </div>
+          <div id="libraryTopTitle" class="library-top-title">
+            <span>All Study Sheets</span>
+          </div>
+        </div>
+
+        <div id="readerControls" class="reader-controls hidden">
+          <div class="control-group" aria-label="Page navigation">
+            <button id="prevPageBtn" class="icon-btn" title="Previous page (←)">◀</button>
+            <div class="page-jump">
+              <input id="pageInput" type="number" min="1" value="1" aria-label="Current page" />
+              <span id="pageTotalLabel">/ 1</span>
+            </div>
+            <button id="nextPageBtn" class="icon-btn" title="Next page (→)">▶</button>
+          </div>
+
+          <div class="control-group zoom-group" aria-label="Zoom controls">
+            <button id="zoomOutBtn" class="icon-btn" title="Zoom out (-)">−</button>
+            <button id="zoomResetBtn" class="btn btn-ghost btn-sm" title="Fit width">Fit</button>
+            <button id="zoomInBtn" class="icon-btn" title="Zoom in (+)">+</button>
+          </div>
+
+          <div class="control-group">
+            <button id="viewerModeBtn" class="btn btn-ghost btn-sm" title="Switch between custom Reader and Browser Native PDF viewer">
+              Native PDF
+            </button>
+            <button id="markDoneBtn" class="btn btn-ghost btn-sm" title="Mark subject as completed">
+              ✓ Mark Done
+            </button>
+            <a id="openTabLink" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener" title="Open PDF in new tab">
+              ↗ Open
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Reading progress strip -->
+      <div id="readingProgressTrack" class="reading-progress-track hidden">
+        <div id="readingProgressBar" class="reading-progress-bar"></div>
+      </div>
+
+      <!-- Library Home View -->
+      <section id="libraryView" class="library-view">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <span class="hero-eyebrow">INTERVIEW &amp; PLACEMENT PREP</span>
+            <h2>Your personal study library, ready to read anywhere.</h2>
+            <p>Pick any subject below to open and read the full PDF directly inside the page. Your last page and completed sheets are saved automatically in your browser.</p>
+            <div class="hero-actions">
+              <button id="resumeBtn" class="btn btn-primary hidden">Continue Reading</button>
+              <span id="libraryStats" class="library-stats"></span>
+            </div>
+          </div>
+        </div>
+
+        <div id="libraryGrid" class="library-grid"></div>
+        <div id="emptyState" class="empty-state hidden">
+          <p>No matching PDFs found. Try clearing your search or category filter.</p>
+        </div>
+      </section>
+
+      <!-- Reader View -->
+      <section id="readerView" class="reader-view hidden">
+        <div id="pdfStatusBanner" class="pdf-status hidden"></div>
+
+        <!-- PDF.js continuous scroll container -->
+        <div id="pdfCanvasScroll" class="pdf-canvas-scroll">
+          <div id="pdfPagesContainer" class="pdf-pages-container"></div>
+        </div>
+
+        <!-- Native browser PDF iframe fallback/alternate -->
+        <iframe id="nativePdfFrame" class="native-pdf-frame hidden" title="PDF Reader"></iframe>
+      </section>
+    </main>
+  </div>
+
+  <script src="subjects.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
