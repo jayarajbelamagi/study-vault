@@ -83,5 +83,53 @@ window.STUDY_SUBJECTS = [
     color: '#8b5cf6',
     icon: '🎯',
     tags: ['STAR', 'Behavioral', 'HR', 'Resume']
+  },
+  {
+    id: 'cn-mastery',
+    title: 'Computer Networks Mastery',
+    subtitle: 'OSI, TCP/IP, subnetting, DNS, HTTP/TLS, 50 FAQs',
+    category: 'Core CS',
+    pages: 30,
+    sizeLabel: '5.1 MB',
+    file: 'pdfs/cn-mastery.pdf',
+    color: '#14b8a6',
+    icon: '🌐',
+    tags: ['OSI', 'TCP/UDP', 'Subnetting', 'DNS']
+  },
+  {
+    id: 'os-mastery',
+    title: 'Operating Systems Mastery',
+    subtitle: 'Processes, scheduling, sync, deadlock, paging, 50 FAQs',
+    category: 'Core CS',
+    pages: 31,
+    sizeLabel: '5.1 MB',
+    file: 'pdfs/os-mastery.pdf',
+    color: '#f97316',
+    icon: '⚙️',
+    tags: ['Scheduling', 'Deadlock', 'Paging', 'Mutex']
+  },
+  {
+    id: 'google-interview-questions-2026',
+    title: 'Google: Interview Questions 2026',
+    subtitle: '100 ranked LeetCode questions, topic heatmap, signature 15',
+    category: 'DSA & Interviews',
+    pages: 8,
+    sizeLabel: '4.3 MB',
+    file: 'pdfs/google-interview-questions-2026.pdf',
+    color: '#ef4444',
+    icon: '🔍',
+    tags: ['LeetCode', 'Google', 'DP', 'Graphs']
+  },
+  {
+    id: 'sap-master-study-handbook',
+    title: 'SAP Master Study Handbook',
+    subtitle: 'ERP, S/4HANA, HANA, BODS, ETL, Data Migration & SQL',
+    category: 'Enterprise & Data',
+    pages: 51,
+    sizeLabel: '0.1 MB',
+    file: 'pdfs/sap-master-study-handbook.pdf',
+    color: '#0ea5e9',
+    icon: '🏢',
+    tags: ['SAP', 'BODS', 'ETL', 'SQL']
   }
 ];
